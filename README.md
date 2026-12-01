@@ -4,6 +4,22 @@ An unofficial 30nama client for Samsung Tizen TVs, with an Apple TV-inspired int
 
 The current standalone TV app is **v1.6.64**. Its source is in [apps/30nama-tv on the current TV branch](https://github.com/Saeed-rbh/30nama-tizenos/tree/codex/30nama-tv-1.6.64/apps/30nama-tv).
 
+## Screenshots
+
+Captured from the v1.6.64 interface in a browser at 1920 × 1080 using sample titles, artwork, and credits.
+
+### Home
+
+![Home carousel and Continue Watching](docs/images/current-ui/home.png)
+
+| Sidebar | Movies |
+|---|---|
+| ![Expanded sidebar](docs/images/current-ui/sidebar.png) | ![Movies browsing and filters](docs/images/current-ui/movies.png) |
+
+| Details | Search |
+|---|---|
+| ![Details with separate Cast and Crew sections](docs/images/current-ui/details.png) | ![Search keyboard and results](docs/images/current-ui/search.png) |
+
 ## Current interface
 
 - **Home** — a cinematic carousel with title artwork, two-line descriptions, a consistent ratings row, and red translucent Play and Resume buttons. A large translucent clock shows the date below it.
