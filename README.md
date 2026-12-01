@@ -1,98 +1,64 @@
-# 30nama native app for Samsung Tizen TV
+# 30nama TV
 
-A Samsung Tizen TV app: an unofficial client for 30nama.com.
+An unofficial 30nama client for Samsung Tizen TVs, with an Apple TV-inspired interface, translucent controls, a cinematic Home carousel, and navigation designed for the TV remote.
 
-![30nama TV](docs/images/poster.png)
+The current standalone TV app is **v1.6.64**. Its source is in [apps/30nama-tv on the current TV branch](https://github.com/Saeed-rbh/30nama-tizenos/tree/codex/30nama-tv-1.6.64/apps/30nama-tv).
 
-> **Disclaimer:** This is an unofficial, community project. It is not affiliated with, endorsed by, or supported by 30nama. You need your own valid 30nama subscription to use it. No content is bundled with this app.
+## Current interface
 
-## Features
+- **Home** — a cinematic carousel with title artwork, two-line descriptions, a consistent ratings row, and red translucent Play and Resume buttons. A large translucent clock shows the date below it.
+- **Movies, Series, and Anime** — poster grids with Updated and Popular sorting, release-year filtering, and matching page headings and filter pills.
+- **Archive** — genre browsing plus optional TMDB Trending Movies and Trending Series, matched to titles available on 30nama.
+- **Details** — a full-width description, quality and subtitle information, separate Cast and Crew sections, and a consistent Play or Resume action.
+- **Cast and crew pages** — select a person to read a short biography and browse their films and series. Details uses 30nama credits first, with TMDB filling missing information.
+- **Search** — an on-screen keyboard with a delete key, aligned result cards, and compact year and title-type labels.
+- **My List and Continue Watching** — hold OK on a title for a contextual menu anchored to its card. Available actions include Play, episode selection, saving to My List, and removal from Continue Watching.
+- **Playback** — quality, subtitle and audio choices, resume, seeking, and episode selection. Next episode uses compact labels such as “S2 E4”; episode screens show “Season 2, Episode 4”.
+- **Consistent styling** — glass-style controls, restrained red accents, coordinated menus, smooth transitions, and reduced-motion support.
+- **English and Persian** — localized text and right-to-left navigation.
 
-- Sign in by scanning a QR code with your phone
-- TV UI: hero banner, rows, details pages, search, remote-friendly navigation
-- Samsung AVPlay player with HLS playback at the highest available quality
-- Persian (fa) and English (en) subtitles
-- Persian UI with full right-to-left support
-- Optional TMDB enrichment: trending rows, cast and crew, reviews, recommendations
+Catalogue requests begin during screen transitions. A short in-memory cache reuses results, the grid mounts nearby rows, and visible posters receive loading priority. Popular by year continues past empty batches to find matching titles while preserving 30nama's popularity order.
 
-## Screenshots
+## Get the current TV app
 
-| Home | Browse |
-|---|---|
-| ![Home](docs/images/home-hero.png) | ![Browse](docs/images/home-browse.png) |
-| **Details** | **Search** |
-| ![Details](docs/images/details.png) | ![Search](docs/images/search.png) |
+Check out the branch containing the standalone app:
 
-## Install
-
-### Option 1: TizenBrew (simplest)
-
-1. Turn on Developer Mode on the TV: open Apps, type `12345`, switch Developer mode on, enter your PC's IP address, then reboot the TV.
-2. Install [TizenBrew](https://github.com/reisxd/TizenBrew/blob/main/docs/README.md) on the TV with the TizenBrew Installer (one-time).
-3. In TizenBrew open Module Manager, Add GitHub Module, and enter `msharifi99/30nama-tizenos`.
-4. Launch "30nama" from the TizenBrew home screen.
-
-Playback uses the TV's HTML5 player here (AVPlay is not available inside TizenBrew).
-
-### Option 2: prebuilt .wgt
-
-1. Turn on Developer Mode on the TV: open Apps, type `12345`, switch Developer mode on, enter your PC's IP address, then reboot the TV.
-2. Download `30nama-v*.wgt` from the [latest release](https://github.com/msharifi99/30nama-tizenos/releases/latest).
-3. Install [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest) (Windows, Linux, macOS or Android). It handles your Samsung certificate and re-signs the package for your TV.
-4. In Apps2Samsung select your TV, choose a custom `.wgt`, pick the downloaded file and install. Tizen 7+ TVs ask you to sign in to a Samsung account once to create a certificate.
-
-### Option 3: build from source
-
-First turn on Developer Mode on the TV: open Apps, type `12345`, switch Developer mode on, enter your PC's IP address, then reboot the TV.
-
-Requires [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download) (CLI tools + TV extension), a Samsung certificate that includes your TV's DUID, and Git Bash (the scripts target Windows + Git Bash; `TIZEN_HOME` defaults to `/c/tizen-studio`).
-
-```
-./install-wizard.sh                              # guided: reads the DUID, creates certificate and profile
-./build.sh <security-profile> [<tv-ip>:26101]    # manual build; with a target it also installs and launches
+```sh
+git clone --branch codex/30nama-tv-1.6.64 https://github.com/Saeed-rbh/30nama-tizenos.git
+cd 30nama-tizenos
+python3 apps/30nama-tv/build.py
 ```
 
-## Optional: TMDB setup (build-from-source only)
+The build creates an unsigned Samsung widget and a TizenBrew source ZIP in `apps/releases/`. The standalone app manifest is `apps/30nama-tv/package.json`, and its web entry point is `apps/30nama-tv/web/index.html`.
 
-This repo uses TMDB to add trending rows, cast, reviews and recommendations. It is off by default and the app works fully without it.
+For a native Samsung installation, sign the widget with a Samsung TV certificate and install it with Tizen Studio. Playback uses Samsung AVPlay when available, with an HTML5/HLS fallback.
 
-**Build-from-source only.** The token is baked in at build time, so this only applies when you [build from source](#option-3-build-from-source). The TizenBrew module and the prebuilt `.wgt` never include a token, so TMDB stays off there.
+The repository also contains the earlier app under `tizen-app/`. The root module manifest and root build scripts target that version. Use the standalone paths above for the current interface.
 
-1. Create a free account at themoviedb.org and copy your **API Read Access Token** (v4) from Settings, API.
-2. Copy the example file:
-   ```
-   cp tizen-app/js/tmdb-token.example.js tizen-app/js/tmdb-token.js
-   ```
-3. Open `tizen-app/js/tmdb-token.js` and paste the token between the quotes:
-   ```js
-   N.config.tmdbToken = 'eyJhbGciOi...';
-   ```
-4. Rebuild and reinstall. The Home screen then shows the extra rows, and Details gains cast, reviews and recommendations.
+## Optional TMDB metadata
 
-## Development
+TMDB provides additional artwork, trending titles, people biographies, filmographies, and missing metadata.
 
-Run the app in a desktop browser with a small proxy (no dependencies, Node 18+):
+On the standalone TV app, open **Settings → About**, enter a TMDB API Read Access Token, and save it. The token is stored on the device. You can remove the token or clear the metadata cache from the same screen.
 
-```
-cd tizen-app
-node tools/devserver.js 8080
-```
+For a personal build, copy `apps/30nama-tv/web/js/tmdb-token.example.js` to `tmdb-token.js` in the same directory and configure your token. Keep private tokens and builds containing them out of public repositories.
 
-Then open http://localhost:8080/. The proxy forwards API and HLS requests to avoid CORS. See `tizen-app/README.md` for developer notes and `design/DESIGN.md` for the design spec.
+## Remote controls
 
-## Structure
+| Control | Browsing | Playback |
+|---|---|---|
+| Arrows | Move between controls and cards | Left/Right seek; Up opens playback options; Down opens series episodes |
+| OK | Open a title or activate a control | Activate the selected control |
+| Hold OK | Open the title's available actions | — |
+| Play/Pause | Open or close the sidebar | Pause or resume |
+| Back | Close a menu or return to the previous screen | Close the current panel, then exit playback |
 
-```
-tizen-app/    the Tizen web app (config.xml, index.html, js/, css/, fonts/, tools/)
-design/       design spec
-docs/        README screenshots, TizenBrew notes
-package.json TizenBrew module manifest
-.github/     release workflow (experimental, manual run)
-media/        poster
-build.sh      build, sign and install
-install-wizard.sh  guided TV setup
-```
+## Compatibility and verification
 
-## License
+Version 1.6.64 was installed and launched on a Samsung Q82B TV. Browser regression checks cover catalogue loading, year filtering beyond the first three pages, and retry recovery. Live Popular-by-year catalogue results remain unverified.
 
-Released under the [MIT License](LICENSE). The Vazirmatn font in `tizen-app/fonts/` is licensed under the SIL Open Font License (see `tizen-app/fonts/OFL.txt`).
+## Project and license
+
+This community project is unaffiliated with 30nama. A valid 30nama account and subscription are required for subscription content. Media is supplied by the service.
+
+Released under the [MIT License](LICENSE). The bundled Vazirmatn fonts use the SIL Open Font License.
